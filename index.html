@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>待办事项应用</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <div class="card">
+            <h1>✨ 我的待办清单</h1>
+            
+            <!-- 统计信息 -->
+            <div class="stats">
+                <div class="stat-item">
+                    <span class="stat-label">未完成</span>
+                    <span class="stat-value" id="uncompleted">0</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">已完成</span>
+                    <span class="stat-value" id="completed">0</span>
+                </div>
+            </div>
+
+            <!-- 输入框和添加按钮 -->
+            <div class="input-group">
+                <input 
+                    type="text" 
+                    id="taskInput" 
+                    placeholder="今天要做什么？" 
+                    class="task-input"
+                    autocomplete="off"
+                >
+                <select id="prioritySelect" class="priority-select">
+                    <option value="low">低优先级</option>
+                    <option value="medium" selected>中优先级</option>
+                    <option value="high">高优先级</option>
+                </select>
+                <button id="addBtn" class="add-btn">➕ 添加任务</button>
+            </div>
+
+            <!-- 操作按钮 -->
+            <div class="action-buttons">
+                <button id="clearBtn" class="clear-btn">🗑️ 清空已完成</button>
+                <button id="clearAllBtn" class="clear-all-btn">⚠️ 全部清空</button>
+            </div>
+
+            <!-- 任务列表 -->
+            <ul class="task-list" id="taskList">
+                <!-- 任务将动态添加到这里 -->
+            </ul>
+
+            <!-- 空状态提示 -->
+            <div class="empty-state" id="emptyState">
+                <p>📭 暂无任务，添加一个开始吧！</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- 编辑模态框 -->
+    <div id="editModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>编辑任务</h2>
+                <button class="modal-close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <input 
+                    type="text" 
+                    id="editInput" 
+                    placeholder="任务内容" 
+                    class="edit-input"
+                >
+                <select id="editPrioritySelect" class="priority-select">
+                    <option value="low">低优先级</option>
+                    <option value="medium">中优先级</option>
+                    <option value="high">高优先级</option>
+                </select>
+            </div>
+            <div class="modal-footer">
+                <button id="cancelBtn" class="cancel-btn">取消</button>
+                <button id="saveBtn" class="save-btn">保存</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
